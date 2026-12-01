@@ -28,4 +28,34 @@ function toggleAI(force){const w=document.getElementById('aiWin');if(force===tru
 function openLiveChat(){toggleAI(true);const b=document.getElementById('aiBody');b.innerHTML+='<div class="b">'+(lang==='ha'?'Live Chat yana nan! Rubuta saƙonka, za mu amsa da sauri a WhatsApp 09068255421':'Live Chat active! Type your message, we will reply fast on WhatsApp 09068255421')+'</div>';}
 function sendAI(){const i=document.getElementById('aiIn');const v=i.value.trim();if(!v)return;const b=document.getElementById('aiBody');b.innerHTML+='<div class="u">'+v+'</div>';i.value='';let r='';const vl=v.toLowerCase();if(vl.includes('sannu')||vl.includes('hello')||vl.includes('hi'))r=lang==='ha'?'Sannu! Yaya zan taimaka?':'Hello! How can I help?';else if(vl.includes('data')||vl.includes('mtn')||vl.includes('airtel'))r=lang==='ha'?'Muna da MTN 1GB ₦280, Airtel ₦300. Shigar da lambar ka kawai.':'We have MTN 1GB ₦280, Airtel ₦300. Just enter your number.';else if(vl.includes('password')||vl.includes('manta'))r=lang==='ha'?'Danna Forgot Password ka shigar da email.':'Click Forgot Password and enter email.';else if(vl.includes('whatsapp')||vl.includes('lamba'))r='WhatsApp: 09068255421 - https://wa.me/2349068255421';else r=lang==='ha'?'Na gane. Don siyan data, shigar da lambar wayar ka. Ko tuntuɓe mu a WhatsApp 09068255421':'Got it. To buy data, enter your phone. Or contact us on WhatsApp 09068255421';setTimeout(()=>{b.innerHTML+='<div class="b">'+r+'</div>';b.scrollTop=b.scrollHeight},400);b.scrollTop=b.scrollHeight}
 document.getElementById('aiIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendAI()});
+</script><!-- ADMIN PANEL NAWA -->
+<div id="view-admin" class="hidden" style="padding:16px;">
+  <h2 style="color:#fff;font-size:22px;">Admin Panel 👑</h2>
+  <p style="color:#94a3b8;">Sai kai kaɗai zaka iya shiga nan.</p>
+  <input id="adminPass" type="password" placeholder="Admin Password" style="width:100%;padding:12px;border-radius:10px;background:#141a2e;color:#fff;border:1px solid #232b45;margin:10px 0;">
+  <button onclick="openAdmin()" style="width:100%;padding:12px;background:#22c55e;color:#fff;border:none;border-radius:10px;font-weight:800;">Buɗe Admin</button>
+  <div id="adminBox" class="hidden" style="margin-top:16px;">
+    <div style="background:#141a2e;border-radius:14px;padding:14px;">
+      <p style="color:#fff;"><b>Total Users:</b> <span id="adminTotal">0</span></p>
+      <p style="color:#fff;"><b>Total Orders:</b> <span id="adminOrders">0</span></p>
+      <button onclick="alert('Anan zaka ga jerin Users nan gaba!')" style="width:100%;padding:12px;background:#0f766e;color:#fff;border:none;border-radius:10px;margin-top:10px;">Duba Duka Users</button>
+      <button onclick="go('home')" style="width:100%;padding:12px;background:#334155;color:#fff;border:none;border-radius:10px;margin-top:8px;">Koma Home</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openAdmin(){
+  let p = document.getElementById("adminPass").value;
+  if(p === "martaba123"){
+    document.getElementById("adminBox").classList.remove("hidden");
+    let users = JSON.parse(localStorage.getItem("martaba_users") || "[]");
+    let orders = JSON.parse(localStorage.getItem("martaba_orders") || "[]");
+    document.getElementById("adminTotal").textContent = users.length;
+    document.getElementById("adminOrders").textContent = orders.length;
+    alert("Barka da zuwa Admin 👑");
+  } else {
+    alert("Password ba daidai bane!");
+  }
+}
 </script></body></html>
